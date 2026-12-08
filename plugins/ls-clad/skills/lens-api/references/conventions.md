@@ -93,7 +93,7 @@ import { MyHelper } from "./MyHelper"
 
 ## Component scaffold (general)
 
-A starting template that uses only base Lens Studio runtime APIs. IK / RSG / SyncKit / UIKit imports are documented in their owning skills (`specs-interaction-recipes`, `specs-ai-remote-service`, `specs-sync-kit`, `specs-build-ui`).
+A starting template that uses only base Lens Studio runtime APIs. IK / RSG / SyncKit / UIKit and every other package's imports come from that package's installed README and `Docs/` — find the package in `/specs-package-catalog`, then `/ensure-package-installed <Package>`.
 
 ```typescript
 /**

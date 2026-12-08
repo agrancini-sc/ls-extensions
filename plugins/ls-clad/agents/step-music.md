@@ -6,6 +6,7 @@ tools:
   - Skill
   - Read
   - Write
+  - Edit
   - Bash
 ---
 <!--

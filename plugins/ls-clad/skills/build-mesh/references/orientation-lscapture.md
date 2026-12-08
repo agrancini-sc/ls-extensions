@@ -31,7 +31,8 @@ Setup returns `{ probes: [{ name, probeName, center, distance }] }` (or per-mesh
 `{ name, error }`) — validate against `tools/orient-probes.schema.json`, then hand
 each verifier its `probeName` / `center` / `distance`. The helper parks each probe
 at an isolated location under one holder with identity `worldTransform.rotation`;
-teardown destroys the holder.
+teardown destroys the holder. Both save; `{ error: "save failed, re-run …" }` →
+re-run the same mode (both are idempotent).
 
 ## Verifier (`step-mesh-verify`): confirm probe → capture → judge (read-only)
 

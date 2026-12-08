@@ -113,7 +113,7 @@ Recipe-specific guidance:
   Note the chosen fallback path in the output `notes`.
 - **camera/render**: typical fix is `camera.renderLayer = newLayer` or disabling an unused render target component. Surface the chosen render target in `notes`.
 - **tracking/ML/gesture**: gate via `trackingComponent.enabled = false` when out of an active state, NOT by removing the component.
-- **script/component/logic**: throttle by adding a counter or moving work from `UpdateEvent` to a `DelayedCallbackEvent`. Never silently delete error logs — if a `print(...)` is in a hot path, comment-out with `// PERF: removed hot-path log`.
+- **script/component/logic**: throttle by adding a counter or moving work from `UpdateEvent` to a `DelayedCallbackEvent`. Never silently delete error logs — if a `print(...)` is in a hot path, comment-out with `// PERF: removed hot-path log`. Cite rule IDs from `ls-clad:lens-api` → `references/js-performance-rules.md` in `notes`, as the `throttle-update-loop` recipe describes.
 - **VFX/particle**: halve spawn rate or particle count via the existing config; only delete VFX components if the recipe explicitly says so.
 - **generic**: if no concrete fix applies, return `status: "unsupported"` — do not invent a recipe.
 

@@ -1,6 +1,6 @@
 ---
 name: mesh-builder-scripting
-description: Runtime MeshBuilder API reference for Lens Studio — construct or mutate meshes from TypeScript (primitive helpers, lathe, extrude, tube, topology examples, dynamic vertex updates, skinned meshes, vertex colors). Use when writing a script that builds or animates geometry at runtime. For author-time static GLB generation (SPECS Text-to-3D / FAST3D / Blender voxel), use `/build-mesh` instead.
+description: MeshBuilder API for building or mutating meshes at runtime from TypeScript (primitives, lathe, extrude, tube, dynamic vertices, skinned, vertex colors). For static GLB generation (SPECS text-to-3D, Blender voxel) use `/build-mesh`.
 context: fork
 ---
 <!--

@@ -23,9 +23,13 @@ Inputs it expects from the build:
 
 ## Essential Patterns
 
-The runtime must-knows live in `lens-api/references/specs-runtime-patterns.md` (§1–§10): `requireAsset` string-literal semantics + the GLB scale formula (`scale = desired_cm * 100 / aabb_cm`), IK `.lspkg` import paths + `getTypeName()` component creation, the root −Z / child +Z depth idiom, `isNull()`, the authored-scene script shell (debug toggle + typed UI/anchor handles + ref-validation guard), `LowLatency` SFX vs `LowPower` BGM playback, and the `faceDirection` yaw helper (`atan2(dir.x, -dir.z)`). Full code snippets: `references/essential-patterns-code.md`.
+The runtime must-knows live in `../lens-api/references/specs-runtime-patterns.md` (§1–§10): `requireAsset` string-literal semantics + the GLB scale formula (`scale = desired_cm * 100 / aabb_cm`), the root −Z / child +Z depth idiom, `isNull()`, the authored-scene script shell (debug toggle + typed UI/anchor handles + ref-validation guard), `LowLatency` SFX vs `LowPower` BGM playback, and the `faceDirection` yaw helper (`atan2(dir.x, -dir.z)`). Full code snippets: `<skill-dir>/references/essential-patterns-code.md` (this skill's own `references/` folder, not lens-api's).
 
-**Read `lens-api/references/specs-runtime-patterns.md` before writing the main script.** "Essential Patterns #N" citations below resolve to §N there. The full authored-scene entry-script boilerplate — the `@input`-validation guard (Hard Rule 5), the `setColliderDebugAll` walker (Hard Rule 6.7), and the wrapper-pattern `buildScene()` body (Hard Rule 6.2) — lives in `references/entry-script-boilerplate.md`; read it before writing `<ExperienceName>Main.ts`.
+**Read `../lens-api/references/specs-runtime-patterns.md` before writing the main script.** "Essential Patterns #N" citations below resolve to §N there. The full authored-scene entry-script boilerplate — the `@input`-validation guard (Hard Rule 5), the `setColliderDebugAll` walker (Hard Rule 6.7), and the wrapper-pattern `buildScene()` body (Hard Rule 6.2) — lives in `<skill-dir>/references/entry-script-boilerplate.md`; read it before writing `<ExperienceName>Main.ts`.
+
+**Package APIs are not restated here.** For any package the script plan names (InteractionKit, SyncKit, Instantiation, ...), the implementing step finds it in `/specs-package-catalog`, calls `/ensure-package-installed <Package>`, reads the returned installed README in full, follows its `Docs/` links, re-reads the relevant topic before implementing and after compaction, and reports doc gaps. Inside a build the orchestrator hands the step `package_docs` files for the packages its scripts use; a topic those files lack (`Docs/components.md`, an example) is read through `ensure-package-installed`'s `read-package-docs.ts` action (`ExecuteEditorCode` with `{ package: "InteractionKit", files: ["Docs/components.md"] }`). The installed package is a packed `.lspkg`: its README and `Docs/` are not files under `Packages/` or `Cache/`, so a `find` or `grep` there that comes back empty does not mean the docs are missing, and is never a reason to read package source. Import paths, component creation, event names and lifecycle come only from those installed docs; report the installer's `package_doc_provenance` in the STEP_RESULT.
+
+Per-frame code and anything instantiated many times (spawned props, grid cells, list rows) follows `../lens-api/references/js-performance-quickref.md`. Open the full `js-performance-rules.md` only to look up a specific rule ID.
 
 ## Write the main script + helper modules
 
@@ -65,7 +69,7 @@ Mandatory before the bootstrap step. Collider sizes, positions, and overlap chec
 1. **Compute displayed sizes** per Essential Patterns #3 — `aabb_cm` (recorded during mesh generation) IS the displayed size at default scale. Because mesh generation passed `target_size_cm` to `/build-mesh`, `aabb_cm` should already match (or closely match) the plan's estimate; the asset arrived normalized, no scale needed.
    **If `aabb_cm` doesn't match the intended size, the fix is NOT `setLocalScale`** (see Hard Rule 6.8). Instead: re-invoke `/build-mesh` for that mesh with the correct `target_size_cm`. If the mesh has `size_warning: true` in its mesh-generation record, that's an unresolved oversize — re-invoke now, before writing collider code against the wrong dimensions.
    Use intentional art-direction scaling (e.g. "make the trophy 1.5× larger as a hero element") only when the size mismatch is a creative choice, not a units bug — and even then, prefer the wrapper pattern with the scale on a child visual (Hard Rule 6.2), never on a node that owns a collider.
-2. **Wrapper-pattern collider placement uses `aabb_center_offset_cm`.** The collider wrapper position is `mesh_world_position + aabb_center_offset_cm`. For voxel meshes with default centering, the offset is mostly zero (or positive Y for bottom-center origin). FAST3D meshes routinely have non-zero offsets; placing the collider at the mesh origin without applying the offset means the collider misses the visual centroid — raycasts won't hit where the user expects. Hard Rule 6.2.
+2. **Wrapper-pattern collider placement uses `aabb_center_offset_cm`.** The collider wrapper position is `mesh_world_position + aabb_center_offset_cm`. For voxel meshes with default centering, the offset is mostly zero (or positive Y for bottom-center origin). SPECS meshes routinely have non-zero offsets; placing the collider at the mesh origin without applying the offset means the collider misses the visual centroid — raycasts won't hit where the user expects. Hard Rule 6.2.
 3. **Pairwise overlap check** with displayed sizes:
    - Horizontal gap: `|x1 - x2| > (width1/2 + width2/2 + 2cm)`
    - Vertical gap: `|y1 - y2| > (height1/2 + height2/2 + 2cm)`
@@ -103,5 +107,7 @@ End the run with exactly one fenced `STEP_RESULT` JSON block. Before returning, 
 - `recompile_status` — `ok` | `failed` | `skipped`
 
 - `lifecycle_gate` — `passed` | `failed` | `skipped`, straight from `tools/verify-scripts.js`. `failed` cannot ship as `status: ok`.
+
+- `package_doc_provenance` — one entry per package consulted, in the schema [`ensure-package-installed`](../ensure-package-installed/SKILL.md) returns (`{}` when no package was used).
 
 Optional: `animation_gated[]` (asset names whose animation calls were removed/guarded), `aabb_applied` (boolean — real `aabb_cm` sizing pass completed), `fanout` (`{files_total, files_delegated, spawn_messages, inline_files[]}` — set when the per-file fan-out ran; `spawn_messages` must be 1).

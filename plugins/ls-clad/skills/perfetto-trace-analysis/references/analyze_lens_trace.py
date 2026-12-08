@@ -46,7 +46,7 @@ def _percentile(sorted_list, p):
 
 def _infer_capture_profile(tp) -> dict:
     """
-    Best-effort auto-detect Spectacles vs mobile Lens Profiler from strings in the trace.
+    Best-effort auto-detect Specs vs mobile Lens Profiler from strings in the trace.
     Tune keyword weights / lists after testing real .pftrace files from both setups.
     """
     blob_parts = []
@@ -656,7 +656,7 @@ def _analyze_trace(tp) -> dict:
     for s in summary["slowFrames"]:
         d = s["durationMs"]
         if d > 33.3 and budget_ms < 33.3:
-            # Frame exceeds 30fps budget on a higher-fps device (e.g. Spectacles 60fps)
+            # Frame exceeds 30fps budget on a higher-fps device (e.g. Specs 60fps)
             s["severity"] = "over30fpsBudget"
             s["label"] = f"{d}ms exceeds 30fps budget (33.3ms)"
         elif d > budget_ms:
@@ -677,8 +677,8 @@ def _analyze_trace(tp) -> dict:
 
     if capture_profile == "spectacles":
         summary["captureContext"] = (
-            "Spectacles: traces from Spectacles Monitor / Perfetto focus on device runtime (power, thermals, "
-            "frame timing). Use Snap Spectacles docs for budgets (e.g. ~60 FPS / ~16.7ms frame time on overlay). "
+            "Specs: traces from SPECS Monitor / Perfetto focus on device runtime (power, thermals, "
+            "frame timing). Use Snap Specs docs for budgets (e.g. ~60 FPS / ~16.7ms frame time on overlay). "
             "Environment (lighting, features, ambient temperature) affects tracking and throttling—see "
             "Environment Setup Guidance. Assume captureProfile is heuristic until validated on your trace."
         )
@@ -696,7 +696,7 @@ def _analyze_trace(tp) -> dict:
                 "url": "https://developers.snap.com/spectacles/best-practices/profiling/lens-performance-overlay",
             },
             {
-                "title": "Spectacles Monitor (incl. Perfetto)",
+                "title": "SPECS Monitor (incl. Perfetto)",
                 "url": "https://developers.snap.com/spectacles/best-practices/profiling/spectacles-monitor",
             },
         ]
@@ -724,7 +724,7 @@ def _build_suggested_actions(summary: dict) -> list:
     actions = []
     if summary.get("captureProfile") == "spectacles":
         actions.append(
-            "Spectacles: prioritize power/thermal and 60 FPS frame budget per Snap Spectacles docs; "
+            "Specs: prioritize power/thermal and 60 FPS frame budget per Snap Specs docs; "
             "use spectaclesDocLinks. Consider environment (lighting, visual features, ambient temp) if "
             "tracking or throttling dominate."
         )
