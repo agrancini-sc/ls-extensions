@@ -1,5 +1,7 @@
 # Lens Studio Agent Extensions
 
+> **Note:** This repository carries the latest version of CLAD and targets the United XR Hackathon 2026. It is ahead of the official release at [lens-studio-devs/ls-extensions](https://github.com/lens-studio-devs/ls-extensions).
+
 AI agent extensions for Lens Studio development, packaged as plugins for multiple agentic coding platforms.
 
 For more CLAD documentation, see [developers.specs.com/docs/clad](https://developers.specs.com/docs/clad).
